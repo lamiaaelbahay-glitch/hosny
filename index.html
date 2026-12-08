@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتبة ومطبعة حسني | الروابط الرسمية والدفع السريع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cyan: #58d5e6;
+      --bg-deep: #0b1622;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --instapay-purple: #6c2bd9;
+      --instapay-orange: #f97316;
+      --fb-blue: #1877f2;
+      --maps-green: #16a34a;
+      --accent-pink: #ec4899;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Geeza Pro', 'Segoe UI', Tahoma, sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(88, 213, 230, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(249, 115, 22, 0.2) 0%, transparent 45%),
+        linear-gradient(160deg, #09131d 0%, #102436 50%, #0b1926 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.2);
+      animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #58d5e6 0%, #3bc3d6 100%);
+      padding: 28px 20px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 22px;
+      background: var(--card-bg);
+      border-radius: 24px 24px 0 0;
+    }
+
+    .logo-wrap {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 14px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 4px solid #ffffff;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      background: #58d5e6;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #09131d;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f293a;
+      opacity: 0.9;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(6px);
+      color: #0b1926;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .content {
+      padding: 8px 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .link-card:active {
+      transform: scale(0.985);
+    }
+
+    .card-instapay {
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 55%, #f97316 100%);
+      box-shadow: 0 10px 24px rgba(108, 43, 217, 0.3);
+    }
+
+    .card-mobinil {
+      background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
+      box-shadow: 0 10px 24px rgba(255, 107, 0, 0.28);
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .card-facebook {
+      background: linear-gradient(135deg, #1877f2 0%, #0d5bd9 100%);
+      box-shadow: 0 10px 24px rgba(24, 119, 242, 0.25);
+    }
+
+    .card-maps {
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.25);
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-box svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+
+    .card-text {
+      flex: 1;
+      text-align: right;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .arrow {
+      opacity: 0.85;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .instapay-copy-box {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ipa-info {
+      text-align: right;
+      min-width: 0;
+    }
+
+    .ipa-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ipa-address {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      direction: ltr;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: #1e293b;
+    }
+
+    .footer {
+      text-align: center;
+      padding-top: 6px;
+      font-size: 0.76rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="logo-wrap">
+        <img src="assets/logo.jpg" alt="شعار مكتبة ومطبعة حسني" />
+      </div>
+      <h1>مكتبة ومطبعة حسني</h1>
+      <p>للأدوات المدرسية والكتب الخارجية وخدمات الطباعة</p>
+      <div class="badge-row">
+        <span class="pill">📚 كتب خارجية</span>
+        <span class="pill">✏️ أدوات مدرسية</span>
+        <span class="pill">🖨️ طباعة وتصوير</span>
+      </div>
+    </header>
+
+    <section class="content">
+      <a class="link-card card-instapay" href="https://ipn.eg/S/buhqj201200079054/instapay/1dgjfL" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box" style="background: #ffffff; padding: 5px;">
+          <img src="assets/instapay-logo.png" alt="InstaPay" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div class="card-text">
+          <div class="card-title">الدفع السريع عبر InstaPay</div>
+          <div class="card-sub">اضغط للتحويل المباشر للمكتبة</div>
+        </div>
+        <span class="arrow">←</span>
+      </a>
+
+      <div class="instapay-copy-box">
+        <div class="ipa-info">
+          <div class="ipa-label">عنوان الدفع (IPA) — Powered by InstaPay</div>
+          <div class="ipa-address" id="ipaText">buhqj201200079054@instapay</div>
+        </div>
+        <button class="copy-btn" type="button" onclick="copyText('buhqj201200079054@instapay', 'تم نسخ عنوان InstaPay بنجاح!')">نسخ</button>
+      </div>
+
+      <button class="link-card card-mobinil" type="button" onclick="copyText('01200079054', 'تم نسخ رقم محفظة أورنج كاش: 01200079054')">
+        <div class="icon-box" style="background: #ffffff; padding: 5px;">
+          <img src="assets/orange-logo.svg" alt="Orange Cash" style="width:100%; height:100%; object-fit:contain; border-radius:8px; display:block;" />
+        </div>
+        <div class="card-text">
+          <div class="card-title">محفظة أورنج كاش (موبينيل)</div>
+          <div class="card-sub" style="direction:ltr; text-align:right; font-family: ui-monospace, monospace; font-size:0.95rem;">01200079054 &nbsp;•&nbsp; اضغط للنسخ</div>
+        </div>
+        <span class="arrow">📋</span>
+      </button>
+
+      <a class="link-card card-facebook" href="https://www.facebook.com/share/1EuvfXmzZk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/>
+          </svg>
+        </div>
+        <div class="card-text">
+          <div class="card-title">صفحة فيسبوك الرسمية</div>
+          <div class="card-sub">تابع العروض والكتب الجديدة أول بأول</div>
+        </div>
+        <span class="arrow">←</span>
+      </a>
+
+      <a class="link-card card-maps" href="https://www.google.com/maps?q=31.265888,32.293106" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
+          </svg>
+        </div>
+        <div class="card-text">
+          <div class="card-title">موقعنا على خرائط جوجل</div>
+          <div class="card-sub">افتح الاتجاهات للوصول للمكتبة بسهولة</div>
+        </div>
+        <span class="arrow">←</span>
+      </a>
+
+      <footer class="footer">
+        أهلاً بكم في مكتبة ومطبعة حسني ✨
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">تم نسخ عنوان InstaPay بنجاح!</div>
+
+  <script>
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+  </script>
+</body>
+</html>
